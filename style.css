@@ -16,18 +16,14 @@
   box-sizing: border-box;
 }
 
-html, body {
-  height: 100%;
-}
-
 body {
   margin: 0;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   background: radial-gradient(ellipse at top, var(--bg-2) 0%, var(--bg) 60%);
   color: var(--text);
   font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
-  overflow: hidden;
 }
 
 #starfield {
@@ -79,7 +75,7 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 1.25rem;
-  padding: 1rem clamp(1.25rem, 4vw, 3rem) 1.75rem;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem) clamp(2rem, 4vw, 3rem);
   text-align: center;
 }
 
@@ -134,23 +130,22 @@ body {
 
 .projects {
   flex: 1 1 auto;
-  min-height: 0;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  padding: 0 clamp(1.25rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem);
+  padding: 1rem clamp(1.25rem, 8vw, 8rem) clamp(2rem, 4vw, 3rem);
 }
 
 .grid {
   width: 100%;
+  max-width: calc(4 * 320px + 3 * 1.75rem);
   display: grid;
-  grid-template-columns: repeat(3, minmax(180px, min(300px, calc((100dvh - 16rem) / 2))));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 320px));
   justify-content: center;
-  gap: 1.5rem;
+  gap: 1.75rem;
 }
 
 .card {
-  aspect-ratio: 1 / 1;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -172,8 +167,8 @@ body {
 }
 
 .card-img {
-  flex: 0 0 55%;
-  min-height: 0;
+  flex: 0 0 auto;
+  height: 220px;
   width: calc(100% + 2.5rem);
   margin: -1.25rem -1.25rem 1rem;
   object-fit: cover;
@@ -202,39 +197,4 @@ body {
   color: var(--text-soft);
   font-size: 0.95rem;
   line-height: 1.5;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-}
-
-@media (max-width: 1000px) {
-  html, body {
-    height: auto;
-  }
-
-  body {
-    overflow: visible;
-  }
-
-  .projects {
-    padding-top: 1rem;
-  }
-
-  .grid {
-    grid-template-columns: repeat(auto-fit, minmax(260px, 340px));
-  }
-
-  .card {
-    aspect-ratio: auto;
-  }
-
-  .card-img {
-    height: 200px;
-    flex-basis: auto;
-  }
-
-  .card p {
-    -webkit-line-clamp: initial;
-  }
 }
