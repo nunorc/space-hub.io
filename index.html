@@ -1,100 +1,152 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-color-mode="auto" data-light-theme="light" data-dark-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Space Hub</title>
 <meta name="description" content="Open-source software for spacecraft operations, simulation, and data handling.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light dark">
+<!-- Primer: GitHub's design system (CSS framework + design tokens) -->
+<link rel="stylesheet" href="https://unpkg.com/@primer/primitives@10.7.0/dist/css/primitives.css">
+<link rel="stylesheet" href="https://unpkg.com/@primer/primitives@10.7.0/dist/css/functional/themes/light.css">
+<link rel="stylesheet" href="https://unpkg.com/@primer/primitives@10.7.0/dist/css/functional/themes/dark.css">
+<link rel="stylesheet" href="https://unpkg.com/@primer/css@21.5.1/dist/primer.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<canvas id="starfield"></canvas>
+<body class="d-flex flex-column">
 
-<header class="hero">
-  <nav class="nav">
-    <span class="eyebrow">space-hub.io</span>
-    <div class="nav-links">
-      <a class="nav-link" href="https://nunorc.github.io/" target="_blank" rel="noopener">
-        <svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.4 1.2 7h1.8v7.1h3.8V10h2.4v4.1h3.8V7h1.8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
-        My Homepage
-      </a>
-      <a class="nav-link" href="https://github.com/nunorc" target="_blank" rel="noopener">
-        <svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8.01 8.01 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.69-.01-1.36-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.72-.5.06-.49.06-.49.8.06 1.23.82 1.23.82.71 1.22 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.66 7.66 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.14.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-        My GitHub
-      </a>
-    </div>
-  </nav>
-  <div class="hero-content">
-    <h1>Open-source projects for spacecraft operations</h1>
-    <div class="divider" aria-hidden="true"></div>
+<header class="Header px-3 px-md-4 px-lg-5">
+  <div class="Header-item Header-item--full">
+    <a class="Header-link d-flex flex-items-center f4" href="./">
+      <svg class="octicon mr-2" viewBox="0 0 16 16" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M14.064 0h.186C15.216 0 16 .784 16 1.75v.186a8.752 8.752 0 0 1-2.564 6.186l-.458.459c-.314.314-.641.616-.979.904v3.207c0 .608-.315 1.172-.833 1.49l-2.774 1.707a.749.749 0 0 1-1.11-.418l-.954-3.102a1.214 1.214 0 0 1-.145-.125L3.754 9.816a1.218 1.218 0 0 1-.124-.145L.528 8.717a.749.749 0 0 1-.418-1.11l1.71-2.774A1.748 1.748 0 0 1 3.31 4h3.204c.288-.338.59-.665.904-.979l.459-.458A8.749 8.749 0 0 1 14.064 0ZM8.938 3.623h-.002l-.458.458c-.76.76-1.437 1.598-2.02 2.5l-.97 1.5a.75.75 0 0 0 .1.937l1.394 1.393a.75.75 0 0 0 .937.1l1.5-.97a12.97 12.97 0 0 0 2.5-2.02l.458-.458a7.251 7.251 0 0 0 2.124-5.127V1.75a.25.25 0 0 0-.25-.25h-.186a7.249 7.249 0 0 0-5.127 2.123ZM3.56 14.56c-.732.732-2.334 1.045-3.005 1.148a.234.234 0 0 1-.201-.064.234.234 0 0 1-.064-.201c.103-.671.416-2.273 1.15-3.003a1.502 1.502 0 1 1 2.12 2.12Zm6.94-3.935c-.088.06-.177.118-.266.175l-2.35 1.521.548 1.783 1.949-1.2a.25.25 0 0 0 .119-.213ZM3.678 8.116 5.2 5.766c.058-.09.117-.178.176-.266H3.309a.25.25 0 0 0-.213.119l-1.2 1.95ZM12 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>
+      <span>space-hub.io</span>
+    </a>
+  </div>
+  <div class="Header-item">
+    <a class="Header-link d-flex flex-items-center" href="https://nunorc.github.io/" target="_blank" rel="noopener">
+      <svg class="octicon mr-1" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.4 1.2 7h1.8v7.1h3.8V10h2.4v4.1h3.8V7h1.8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      <span class="d-none d-sm-inline">My Homepage</span>
+    </a>
+  </div>
+  <div class="Header-item mr-0">
+    <a class="Header-link d-flex flex-items-center" href="https://github.com/nunorc" target="_blank" rel="noopener">
+      <svg class="octicon mr-1" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8.01 8.01 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.69-.01-1.36-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.72-.5.06-.49.06-.49.8.06 1.23.82 1.23.82.71 1.22 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82a7.66 7.66 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.14.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      <span class="d-none d-sm-inline">My GitHub</span>
+    </a>
   </div>
 </header>
 
-<main class="projects">
-  <div class="grid">
+<main class="flex-1">
+  <div class="container-xl px-3 px-md-4 px-lg-5 py-4 py-md-6">
 
-    <a class="card" href="https://github.com/nunorc/atlas" target="_blank" rel="noopener">
-      <img class="card-img" src="images/atlas.jpg" alt="Screenshot of the ATLAS web chat UI showing a conversation with the operator assistant, ending in a net power telemetry chart" loading="lazy">
-      <div class="card-body">
-        <h3>atlas</h3>
-        <p>Framework for AI agent assistants for spacecraft operations, with a pluggable backend for monitoring telemetry and sending telecommands.</p>
-      </div>
-    </a>
+    <div class="Subhead">
+      <h1 class="Subhead-heading f2">Open-source projects for spacecraft operations</h1>
+      <p class="Subhead-description">Software for spacecraft operations, simulation, and data handling.</p>
+    </div>
 
-    <a class="card" href="https://github.com/nunorc/minmcs" target="_blank" rel="noopener">
-      <img class="card-img" src="images/minmcs.jpg" alt="Screenshot of the minmcs mission control dashboard showing live telemetry parameters and a command uplink panel" loading="lazy">
-      <div class="card-body">
-        <h3>minmcs</h3>
-        <p>Web-based mission control system for monitoring spacecraft telemetry and sending telecommands.</p>
-      </div>
-    </a>
-
-    <a class="card" href="https://github.com/nunorc/minscs" target="_blank" rel="noopener">
-      <img class="card-img" src="images/minscs.jpg" alt="Minimalist spacecraft simulator architecture" loading="lazy">
-      <div class="card-body">
-        <h3>minscs</h3>
-        <p>Minimalist spacecraft simulator with independent subsystems communicating over a simulated CAN bus.</p>
-      </div>
-    </a>
-
-    <a class="card" href="https://github.com/nunorc/minspp" target="_blank" rel="noopener">
-      <img class="card-img" src="images/minspp.jpg" alt="Screenshot of the minspp documentation site showing the sidebar navigation and the installation instructions" loading="lazy">
-      <div class="card-body">
-        <h3>minspp</h3>
-        <p>Minimalistic implementation of the Space Packet Protocol from the CCSDS standard.</p>
-      </div>
-    </a>
-
-    <a class="card" href="https://github.com/nunorc/pocket-plus" target="_blank" rel="noopener">
-      <img class="card-img" src="images/pocket-plus.jpg" alt="pocket-plus" loading="lazy">
-      <div class="card-body">
-        <h3>pocket-plus</h3>
-        <p>Haskell implementation of the POCKET+ compression encoder from the CCSDS 124.0-B-1 standard.</p>
-      </div>
-    </a>
-
-    <a class="card" href="https://github.com/nunorc/sim-ops-ng" target="_blank" rel="noopener">
-      <img class="card-img" src="images/sim-ops-ng.jpg" alt="Screenshot of the sim-ops-ng ground operations manager showing telemetry status panels and uplink and downlink spectrum plots" loading="lazy">
-      <div class="card-body">
-        <h3>sim-ops-ng</h3>
-        <p>Software suite for spacecraft operations simulation exercises and training.</p>
-      </div>
-    </a>
-
-    <a class="card" href="https://github.com/nunorc/spacecraft-ops-skills" target="_blank" rel="noopener">
-      <img class="card-img" src="images/spacecraft-ops-skills.jpg" alt="Spacecraft Ops Skills card image" loading="lazy">
-      <div class="card-body">
-        <h3>Spacecraft Ops Skills</h3>
-        <p>Collection of specialized AI agentic skills and tools for spacecraft operations, compatible with most popular agents.</p>
-      </div>
-    </a>
+    <ol class="project-grid list-style-none">
+      <li class="Box d-flex flex-column project-card">
+        <a href="https://github.com/nunorc/atlas" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img class="project-img" src="images/atlas.jpg" alt="Screenshot of the ATLAS web chat UI showing a conversation with the operator assistant, ending in a net power telemetry chart" loading="lazy">
+        </a>
+        <div class="p-3 d-flex flex-column flex-1">
+          <div class="d-flex flex-items-center">
+            <svg class="octicon mr-2 color-fg-muted" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+            <a class="text-bold flex-auto min-width-0" href="https://github.com/nunorc/atlas" target="_blank" rel="noopener">atlas</a>
+            <span class="Label Label--secondary ml-2">Open source</span>
+          </div>
+          <p class="color-fg-muted f6 mt-2 mb-0">Framework for AI agent assistants for spacecraft operations, with a pluggable backend for monitoring telemetry and sending telecommands.</p>
+        </div>
+      </li>
+      <li class="Box d-flex flex-column project-card">
+        <a href="https://github.com/nunorc/minmcs" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img class="project-img" src="images/minmcs.jpg" alt="Screenshot of the minmcs mission control dashboard showing live telemetry parameters and a command uplink panel" loading="lazy">
+        </a>
+        <div class="p-3 d-flex flex-column flex-1">
+          <div class="d-flex flex-items-center">
+            <svg class="octicon mr-2 color-fg-muted" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+            <a class="text-bold flex-auto min-width-0" href="https://github.com/nunorc/minmcs" target="_blank" rel="noopener">minmcs</a>
+            <span class="Label Label--secondary ml-2">Open source</span>
+          </div>
+          <p class="color-fg-muted f6 mt-2 mb-0">Web-based mission control system for monitoring spacecraft telemetry and sending telecommands.</p>
+        </div>
+      </li>
+      <li class="Box d-flex flex-column project-card">
+        <a href="https://github.com/nunorc/minscs" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img class="project-img" src="images/minscs.jpg" alt="Minimalist spacecraft simulator architecture" loading="lazy">
+        </a>
+        <div class="p-3 d-flex flex-column flex-1">
+          <div class="d-flex flex-items-center">
+            <svg class="octicon mr-2 color-fg-muted" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+            <a class="text-bold flex-auto min-width-0" href="https://github.com/nunorc/minscs" target="_blank" rel="noopener">minscs</a>
+            <span class="Label Label--secondary ml-2">Open source</span>
+          </div>
+          <p class="color-fg-muted f6 mt-2 mb-0">Minimalist spacecraft simulator with independent subsystems communicating over a simulated CAN bus.</p>
+        </div>
+      </li>
+      <li class="Box d-flex flex-column project-card">
+        <a href="https://github.com/nunorc/minspp" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img class="project-img" src="images/minspp.jpg" alt="Screenshot of the minspp documentation site showing the sidebar navigation and the installation instructions" loading="lazy">
+        </a>
+        <div class="p-3 d-flex flex-column flex-1">
+          <div class="d-flex flex-items-center">
+            <svg class="octicon mr-2 color-fg-muted" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+            <a class="text-bold flex-auto min-width-0" href="https://github.com/nunorc/minspp" target="_blank" rel="noopener">minspp</a>
+            <span class="Label Label--secondary ml-2">Open source</span>
+          </div>
+          <p class="color-fg-muted f6 mt-2 mb-0">Minimalistic implementation of the Space Packet Protocol from the CCSDS standard.</p>
+        </div>
+      </li>
+      <li class="Box d-flex flex-column project-card">
+        <a href="https://github.com/nunorc/pocket-plus" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img class="project-img" src="images/pocket-plus.jpg" alt="pocket-plus" loading="lazy">
+        </a>
+        <div class="p-3 d-flex flex-column flex-1">
+          <div class="d-flex flex-items-center">
+            <svg class="octicon mr-2 color-fg-muted" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+            <a class="text-bold flex-auto min-width-0" href="https://github.com/nunorc/pocket-plus" target="_blank" rel="noopener">pocket-plus</a>
+            <span class="Label Label--secondary ml-2">Open source</span>
+          </div>
+          <p class="color-fg-muted f6 mt-2 mb-0">Haskell implementation of the POCKET+ compression encoder from the CCSDS 124.0-B-1 standard.</p>
+        </div>
+      </li>
+      <li class="Box d-flex flex-column project-card">
+        <a href="https://github.com/nunorc/sim-ops-ng" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img class="project-img" src="images/sim-ops-ng.jpg" alt="Screenshot of the sim-ops-ng ground operations manager showing telemetry status panels and uplink and downlink spectrum plots" loading="lazy">
+        </a>
+        <div class="p-3 d-flex flex-column flex-1">
+          <div class="d-flex flex-items-center">
+            <svg class="octicon mr-2 color-fg-muted" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+            <a class="text-bold flex-auto min-width-0" href="https://github.com/nunorc/sim-ops-ng" target="_blank" rel="noopener">sim-ops-ng</a>
+            <span class="Label Label--secondary ml-2">Open source</span>
+          </div>
+          <p class="color-fg-muted f6 mt-2 mb-0">Software suite for spacecraft operations simulation exercises and training.</p>
+        </div>
+      </li>
+      <li class="Box d-flex flex-column project-card">
+        <a href="https://github.com/nunorc/spacecraft-ops-skills" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img class="project-img" src="images/spacecraft-ops-skills.jpg" alt="Spacecraft Ops Skills card image" loading="lazy">
+        </a>
+        <div class="p-3 d-flex flex-column flex-1">
+          <div class="d-flex flex-items-center">
+            <svg class="octicon mr-2 color-fg-muted" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+            <a class="text-bold flex-auto min-width-0" href="https://github.com/nunorc/spacecraft-ops-skills" target="_blank" rel="noopener">Spacecraft Ops Skills</a>
+            <span class="Label Label--secondary ml-2">Open source</span>
+          </div>
+          <p class="color-fg-muted f6 mt-2 mb-0">Collection of specialized AI agentic skills and tools for spacecraft operations, compatible with most popular agents.</p>
+        </div>
+      </li>
+    </ol>
 
   </div>
 </main>
 
-<script src="script.js"></script>
+<footer class="container-xl width-full px-3 px-md-4 px-lg-5">
+  <div class="d-flex flex-items-center py-4 border-top color-fg-muted f6">
+    <span>space-hub.io</span>
+    <a class="Link--secondary ml-auto" href="https://github.com/nunorc" target="_blank" rel="noopener">github.com/nunorc</a>
+  </div>
+</footer>
+
 </body>
 </html>
