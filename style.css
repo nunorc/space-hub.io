@@ -16,12 +16,6 @@ body {
 
 .project-card {
   overflow: hidden;
-  transition: border-color 80ms ease-out, box-shadow 80ms ease-out;
-}
-
-.project-card:hover {
-  border-color: var(--borderColor-accent-emphasis, #0969da);
-  box-shadow: var(--shadow-resting-medium, 0 3px 6px rgba(140, 149, 159, 0.15));
 }
 
 .project-img {
@@ -34,6 +28,40 @@ body {
   background-color: var(--bgColor-muted);
 }
 
-.project-card .Label {
-  flex-shrink: 0;
+.project-card .btn .octicon {
+  margin-right: var(--base-size-6, 6px);
+}
+
+/* Solid blue button: Primer CSS has no filled accent variant outside btn-mktg. */
+.btn-accent {
+  color: var(--fgColor-onEmphasis);
+  background-color: var(--bgColor-accent-emphasis);
+  border-color: var(--borderColor-translucent, rgba(31, 35, 40, 0.15));
+}
+
+.btn-accent .octicon {
+  color: var(--fgColor-onEmphasis);
+}
+
+.btn-accent:hover,
+.btn-accent:focus-visible {
+  color: var(--fgColor-onEmphasis);
+  background-color: color-mix(in srgb, var(--bgColor-accent-emphasis) 88%, black);
+}
+
+/* Solid purple button (GitHub's "merged" color), used for live demos. */
+.btn-done {
+  color: var(--fgColor-onEmphasis);
+  background-color: var(--bgColor-done-emphasis);
+  border-color: var(--borderColor-translucent, rgba(31, 35, 40, 0.15));
+}
+
+.btn-done .octicon {
+  color: var(--fgColor-onEmphasis);
+}
+
+.btn-done:hover,
+.btn-done:focus-visible {
+  color: var(--fgColor-onEmphasis);
+  background-color: color-mix(in srgb, var(--bgColor-done-emphasis) 88%, black);
 }
