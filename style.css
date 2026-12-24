@@ -65,3 +65,8 @@ body {
   color: var(--fgColor-onEmphasis);
   background-color: color-mix(in srgb, var(--bgColor-done-emphasis) 88%, black);
 }
+
+/* Demo login hint: a step lighter than Primer's muted text, which the descriptions use. */
+.demo-login {
+  color: color-mix(in srgb, var(--fgColor-muted) 75%, transparent);
+}
