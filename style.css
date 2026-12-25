@@ -66,6 +66,23 @@ body {
   background-color: color-mix(in srgb, var(--bgColor-done-emphasis) 88%, black);
 }
 
+/* Near-black button matching the skills.sh badge; the border keeps it visible in dark mode. */
+.btn-black {
+  color: var(--fgColor-white);
+  background-color: var(--bgColor-black);
+  border-color: var(--borderColor-default);
+}
+
+.btn-black .octicon {
+  color: var(--fgColor-white);
+}
+
+.btn-black:hover,
+.btn-black:focus-visible {
+  color: var(--fgColor-white);
+  background-color: color-mix(in srgb, var(--bgColor-black) 85%, white);
+}
+
 /* Demo login hint: a step lighter than Primer's muted text, which the descriptions use. */
 .demo-login {
   color: color-mix(in srgb, var(--fgColor-muted) 75%, transparent);
